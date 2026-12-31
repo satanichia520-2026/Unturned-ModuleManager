@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>ModuleManager.Tests</AssemblyName>
+    <RootNamespace>ModuleManager.Tests</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RestorePackagesPath>$(MSBuildProjectDirectory)\obj\packages</RestorePackagesPath>
+
+    <UnturnedDir Condition="'$(UnturnedDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Unturned</UnturnedDir>
+    <NewtonsoftPath Condition="Exists('$(MSBuildProjectDirectory)\..\libs\Newtonsoft.Json.dll')">$(MSBuildProjectDirectory)\..\libs\Newtonsoft.Json.dll</NewtonsoftPath>
+    <NewtonsoftPath Condition="'$(NewtonsoftPath)' == ''">$(UnturnedDir)\Unturned_Data\Managed\Newtonsoft.Json.dll</NewtonsoftPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(NewtonsoftPath)</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\LocaleContext.cs" Link="SUT\LocaleContext.cs" />
+    <Compile Include="..\ConfigSchema.cs" Link="SUT\ConfigSchema.cs" />
+    <Compile Include="..\ConfigWorkspace.cs" Link="SUT\ConfigWorkspace.cs" />
+    <Compile Include="..\WorkshopReloadCoordinator.cs" Link="SUT\WorkshopReloadCoordinator.cs" />
+    <Compile Include="..\AssetCatalog.cs" Link="SUT\AssetCatalog.cs" />
+  </ItemGroup>
+
+</Project>

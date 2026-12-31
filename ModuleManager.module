@@ -1,0 +1,12 @@
+{
+  "IsEnabled": true,
+  "Name": "ModuleManager",
+  "Version": "1.1.0.0",
+  "Dependencies": [],
+  "Assemblies": [
+    {
+      "Path": "/ModuleManager.dll",
+      "Role": "Client"
+    }
+  ]
+}
